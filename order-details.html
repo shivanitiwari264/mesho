@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details | StyleCart</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .animated-bg::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+      animation: gradientShift 8s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+    }
+
+    /* Floating Elements */
+    .floating-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-elements div {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 15s infinite ease-in-out;
+    }
+
+    .floating-elements div:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .floating-elements div:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      right: 15%;
+      animation-delay: 3s;
+    }
+
+    .floating-elements div:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 6s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-30px) rotate(180deg);
+      }
+    }
+
+    /* Main Container */
+    .main-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+      padding: 60px;
+      margin: 60px auto;
+      max-width: 1200px;
+      position: relative;
+      animation: slideUp 1s ease-out;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(80px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+
+    .page-header p {
+      font-size: 1.3rem;
+      color: #666;
+      font-weight: 400;
+    }
+
+    /* Order Status */
+    .order-status-section {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      border-radius: 25px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(40, 167, 69, 0.3);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .order-status-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: shimmer 4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      }
+      100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+      }
+    }
+
+    .status-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: iconPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .status-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .status-description {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Order Info */
+    .order-info {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 2px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .info-item {
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .info-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      background: #e9ecef;
+    }
+
+    .info-label {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .info-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #333;
+    }
+
+    /* Products Section */
+    .products-section {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 25px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border-color: #667eea;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.05), transparent);
+      transition: left 0.8s ease;
+    }
+
+    .product-card:hover::before {
+      left: 100%;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-quantity {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #667eea;
+    }
+
+    /* Timeline */
+    .timeline-section {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #667eea, #764ba2);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      animation: fadeInLeft 0.6s ease-out;
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -25px;
+      top: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: 3px solid white;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .timeline-content {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-content:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .timeline-date {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .timeline-description {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    /* Action Buttons */
+    .actions-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .btn-primary-custom {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 10px;
+    }
+
+    .btn-primary-custom::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.8s ease;
+    }
+
+    .btn-primary-custom:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary-custom:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-outline-custom {
+      background: transparent;
+      border: 2px solid #667eea;
+      color: #667eea;
+      border-radius: 50px;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .btn-outline-custom:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-container {
+        margin: 30px 20px;
+        padding: 40px 30px;
+      }
+      
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .btn-primary-custom,
+      .btn-outline-custom {
+        padding: 12px 30px;
+        font-size: 1rem;
+        margin: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg"></div>
+
+<!-- Floating Elements -->
+<div class="floating-elements">
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+  <div class="main-container" data-aos="fade-up">
+    
+    <!-- Page Header -->
+    <div class="page-header" data-aos="zoom-in">
+      <h1>Order Details</h1>
+      <p>Complete information about your order</p>
+    </div>
+
+    <!-- Order Status -->
+    <div class="order-status-section" data-aos="fade-up">
+      <div class="status-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="status-text">Order Confirmed</div>
+      <div class="status-description">Your order has been successfully placed and is being processed</div>
+    </div>
+
+    <!-- Order Information -->
+    <div class="order-info" data-aos="fade-left">
+      <h2 class="section-title">Order Information</h2>
+      <div class="info-grid">
+        <div class="info-item" data-aos="zoom-in" data-aos-delay="100">
+          <div class="info-label">Order ID</div>
+          <div class="info-value">#ORD45821</div>
+        </div>
+        <div class="info-item" data-aos="zoom-in" data-aos-delay="200">
+          <div class="info-label">Order Date</div>
+          <div class="info-value">Jan 10, 2024</div>
+        </div>
+        <div class="info-item" data-aos="zoom-in" data-aos-delay="300">
+          <div class="info-label">Payment Method</div>
+          <div class="info-value">Credit Card</div>
+        </div>
+        <div class="info-item" data-aos="zoom-in" data-aos-delay="400">
+          <div class="info-label">Total Amount</div>
+          <div class="info-value">₹5,597</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="products-section" data-aos="fade-right">
+      <h2 class="section-title">Products in Order</h2>
+      <div class="products-grid">
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Product" class="product-image">
+          <div class="product-name">Elegant Red Dress</div>
+          <div class="product-details">
+            <span class="product-quantity">Qty: 1</span>
+            <span class="product-price">₹2,999</span>
+          </div>
+        </div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Product" class="product-image">
+          <div class="product-name">Casual White Top</div>
+          <div class="product-details">
+            <span class="product-quantity">Qty: 2</span>
+            <span class="product-price">₹2,598</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline Section -->
+    <div class="timeline-section" data-aos="fade-up">
+      <h2 class="section-title">Order Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-left" data-aos-delay="100">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">Jan 10, 2024 - 10:30 AM</div>
+            <div class="timeline-title">Order Placed</div>
+            <div class="timeline-description">Your order has been successfully placed</div>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">Jan 10, 2024 - 11:00 AM</div>
+            <div class="timeline-title">Payment Confirmed</div>
+            <div class="timeline-description">Payment has been successfully processed</div>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left" data-aos-delay="300">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">Jan 10, 2024 - 2:00 PM</div>
+            <div class="timeline-title">Order Confirmed</div>
+            <div class="timeline-description">Your order has been confirmed and is being processed</div>
+          </div>
+        </div>
+        <div class="timeline-item" data-aos="fade-left" data-aos-delay="400">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">Jan 11, 2024 - 9:00 AM</div>
+            <div class="timeline-title">Shipped</div>
+            <div class="timeline-description">Your order has been shipped and is on its way</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions-section" data-aos="zoom-in">
+      <button class="btn-primary-custom" onclick="downloadInvoice()">
+        <i class="fas fa-download me-2"></i>Download Invoice
+      </button>
+      <button class="btn-outline-custom" onclick="trackOrder()">
+        <i class="fas fa-truck me-2"></i>Track Order
+      </button>
+      <button class="btn-outline-custom" onclick="contactSupport()">
+        <a href="contact-support.html"><i class="fas fa-headset me-2"></i>Contact Support</a>
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// Initialize AOS
+AOS.init({
+  duration: 1200,
+  once: true,
+  offset: 100
+});
+
+// Get order ID from URL
+const urlParams = new URLSearchParams(window.location.search);
+const orderId = urlParams.get('id') || 'ORD45821';
+
+// Sample order data
+const orderData = {
+  id: orderId,
+  date: 'Jan 10, 2024',
+  status: 'confirmed',
+  paymentMethod: 'Credit Card',
+  total: 5597,
+  items: [
+    { name: 'Elegant Red Dress', quantity: 1, price: 2999, image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+    { name: 'Casual White Top', quantity: 2, price: 1299, image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' }
+  ],
+  timeline: [
+    { date: 'Jan 10, 2024 - 10:30 AM', title: 'Order Placed', description: 'Your order has been successfully placed' },
+    { date: 'Jan 10, 2024 - 11:00 AM', title: 'Payment Confirmed', description: 'Payment has been successfully processed' },
+    { date: 'Jan 10, 2024 - 2:00 PM', title: 'Order Confirmed', description: 'Your order has been confirmed and is being processed' },
+    { date: 'Jan 11, 2024 - 9:00 AM', title: 'Shipped', description: 'Your order has been shipped and is on its way' }
+  ]
+};
+
+// Download invoice
+function downloadInvoice() {
+  // Create invoice content
+  const invoiceContent = `
+    ORDER INVOICE
+    =================
+    Order ID: ${orderData.id}
+    Date: ${orderData.date}
+    Status: ${orderData.status}
+    Payment Method: ${orderData.paymentMethod}
+    
+    Items:
+    ${orderData.items.map(item => `- ${item.name} (Qty: ${item.quantity}) - ₹${item.price}`).join('\n')}
+    
+    Total: ₹${orderData.total}
+  `;
+  
+  // Create blob and download
+  const blob = new Blob([invoiceContent], { type: 'text/plain' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `invoice-${orderData.id}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.URL.revokeObjectURL(url);
+}
+
+// Track order
+function trackOrder() {
+  window.location.href = `track-order.html?id=${orderData.id}`;
+}
+
+// Contact support
+function contactSupport() {
+  window.location.href = 'mailto:support@stylecart.com?subject=Order%20Support%20-%20' + orderData.id;
+}
+
+// Load order data
+function loadOrderData() {
+  // Update page with order data
+  console.log('Loading order data for:', orderId);
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+  loadOrderData();
+});
+</script>
+
+</body>
+</html>

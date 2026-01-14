@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories - StyleCart Fashion Store</title>
+  <meta name="description" content="Explore all fashion categories at StyleCart. Shop Women, Men, Shoes, Bags, Watches, Accessories, Kids, Beauty products and more.">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff !important;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                  url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') 
+                  no-repeat center center;
+      background-size: cover;
+      padding: 120px 0 80px;
+      color: white;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .hero-section h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero-section p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    /* Category Cards */
+    .categories-container {
+      padding: 0 15px 60px;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .category-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .category-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .category-card:hover .category-image {
+      transform: scale(1.1);
+    }
+
+    .category-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .category-card:hover .category-overlay {
+      opacity: 1;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #333;
+      margin: 20px 0 10px;
+      text-align: center;
+    }
+
+    .category-description {
+      color: #666;
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 0 20px;
+    }
+
+    .category-stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 0;
+      border-top: 1px solid #eee;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ff6b6b;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .shop-now-btn {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-decoration: none;
+      margin: 0 20px 20px;
+    }
+
+    .shop-now-btn:hover {
+      background: linear-gradient(135deg, #e74c3c, #f39c12);
+      transform: scale(1.05);
+      color: white;
+    }
+
+    /* Featured Categories */
+    .featured-section {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin: 40px 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .featured-category {
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .featured-category:hover {
+      transform: translateY(-5px);
+    }
+
+    .featured-icon {
+      font-size: 3rem;
+      color: #ff6b6b;
+      margin-bottom: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-section p {
+        font-size: 1.1rem;
+      }
+      
+      .category-card {
+        margin-bottom: 20px;
+      }
+      
+      .featured-section {
+        margin: 20px 10px;
+        padding: 20px;
+      }
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #ff6b6b;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+    }
+
+    body.dark-mode .category-card {
+      background: #333;
+      color: #fff;
+    }
+
+    body.dark-mode .category-title {
+      color: #fff;
+    }
+
+    body.dark-mode .category-description {
+      color: #ccc;
+    }
+
+    body.dark-mode .featured-section {
+      background: #333;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        Style<span class="text-warning">Cart</span>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="fas fa-home me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="categories.html">
+              <i class="fas fa-th-large me-1"></i> Categories
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="product.html">
+              <i class="fas fa-shopping-bag me-1"></i> Products
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="sale.html">
+              <i class="fas fa-tag me-1"></i> Sale
+            </a>
+          </li>
+        </ul>
+        
+        <div class="d-flex align-items-center gap-3">
+          <div class="search-box">
+            <input type="text" class="form-control" placeholder="Search categories..." id="categorySearch">
+          </div>
+          <a href="cart.html" class="text-white position-relative">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="cartCount">0</span>
+          </a>
+          <a href="Wishlist.html" class="text-white">
+            <i class="fas fa-heart"></i>
+          </a>
+          <button class="btn btn-outline-light btn-sm" onclick="toggleDarkMode()">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" data-aos="fade-up">
+    <div class="container">
+      <h1>Shop by Category</h1>
+      <p>Discover our extensive collection of fashion categories</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <span class="badge bg-light text-dark p-2">
+          <i class="fas fa-fire text-danger"></i> 8 Categories
+        </span>
+        <span class="badge bg-light text-dark p-2">
+          <i class="fas fa-percentage text-success"></i> Up to 70% Off
+        </span>
+        <span class="badge bg-light text-dark p-2">
+          <i class="fas fa-truck text-info"></i> Free Shipping
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p class="mt-3">Loading categories...</p>
+  </div>
+
+  <!-- Main Categories -->
+  <section class="categories-container">
+    <div class="container">
+      <div class="row" id="categoriesGrid">
+        <!-- Categories will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section class="featured-section" data-aos="fade-up">
+    <div class="container">
+      <h2 class="text-center mb-4">Why Shop With StyleCart?</h2>
+      <div class="row">
+        <div class="col-md-3 col-6 featured-category">
+          <div class="featured-icon">
+            <i class="fas fa-shipping-fast"></i>
+          </div>
+          <h5>Fast Delivery</h5>
+          <p class="text-muted">Quick delivery to your doorstep</p>
+        </div>
+        <div class="col-md-3 col-6 featured-category">
+          <div class="featured-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h5>Secure Payment</h5>
+          <p class="text-muted">100% secure payment methods</p>
+        </div>
+        <div class="col-md-3 col-6 featured-category">
+          <div class="featured-icon">
+            <i class="fas fa-undo"></i>
+          </div>
+          <h5>Easy Returns</h5>
+          <p class="text-muted">30-day return policy</p>
+        </div>
+        <div class="col-md-3 col-6 featured-category">
+          <div class="featured-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h5>24/7 Support</h5>
+          <p class="text-muted">Dedicated customer support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>StyleCart</h5>
+          <p>Your ultimate fashion destination</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white">Home</a></li>
+            <li><a href="categories.html" class="text-white">Categories</a></li>
+            <li><a href="product.html" class="text-white">Products</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-3">
+      <p class="text-center mb-0">&copy; 2024 StyleCart. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+
+    // Categories Data
+    const categories = [
+      {
+        id: 'women',
+        title: 'Women',
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80',
+        description: 'Trendy dresses, tops, bottoms and more',
+        products: 1250,
+        brands: 45,
+        discount: 'Up to 60% OFF',
+        link: 'women.html'
+      },
+      {
+        id: 'men',
+        title: 'Men',
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+        description: 'Stylish shirts, jeans, jackets and accessories',
+        products: 980,
+        brands: 38,
+        discount: 'Up to 50% OFF',
+        link: 'men.html'
+      },
+      {
+        id: 'shoes',
+        title: 'Shoes',
+        image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+        description: 'Footwear for every occasion',
+        products: 750,
+        brands: 32,
+        discount: 'Up to 40% OFF',
+        link: 'product.html'
+      },
+      {
+        id: 'bags',
+        title: 'Bags',
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80',
+        description: 'Handbags, backpacks and travel bags',
+        products: 420,
+        brands: 28,
+        discount: 'Up to 45% OFF',
+        link: 'product.html'
+      },
+      {
+        id: 'watches',
+        title: 'Watches',
+        image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80',
+        description: 'Luxury and smart watches collection',
+        products: 320,
+        brands: 25,
+        discount: 'Up to 35% OFF',
+        link: 'product.html'
+      },
+      {
+        id: 'accessories',
+        title: 'Accessories',
+        image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80',
+        description: 'Jewelry, belts, scarves and more',
+        products: 890,
+        brands: 42,
+        discount: 'Up to 55% OFF',
+        link: 'product.html'
+      },
+      {
+        id: 'kids',
+        title: 'Kids',
+        image: 'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=600&q=80',
+        description: 'Clothing and accessories for kids',
+        products: 650,
+        brands: 30,
+        discount: 'Up to 70% OFF',
+        link: 'product.html'
+      },
+      {
+        id: 'beauty',
+        title: 'Beauty',
+        image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80',
+        description: 'Makeup, skincare and beauty products',
+        products: 540,
+        brands: 35,
+        discount: 'Up to 40% OFF',
+        link: 'product.html'
+      }
+    ];
+
+    // Load Categories
+    function loadCategories() {
+      const loading = document.getElementById('loading');
+      const grid = document.getElementById('categoriesGrid');
+      
+      // Show loading
+      loading.style.display = 'block';
+      grid.innerHTML = '';
+      
+      // Simulate loading delay
+      setTimeout(() => {
+        loading.style.display = 'none';
+        
+        categories.forEach((category, index) => {
+          const col = document.createElement('div');
+          col.className = 'col-lg-3 col-md-4 col-sm-6';
+          col.setAttribute('data-aos', 'fade-up');
+          col.setAttribute('data-aos-delay', index * 100);
+          
+          col.innerHTML = `
+            <div class="category-card" onclick="navigateToCategory('${category.link}', '${category.id}')">
+              <div style="position: relative; overflow: hidden;">
+                <img src="${category.image}" alt="${category.title}" class="category-image">
+                <div class="category-overlay">
+                  <h4 class="text-white mb-2">${category.title}</h4>
+                  <p class="text-white-50">${category.description}</p>
+                </div>
+              </div>
+              <div class="category-title">${category.title}</div>
+              <div class="category-description">${category.description}</div>
+              <div class="category-stats">
+                <div class="stat-item">
+                  <div class="stat-number">${category.products}</div>
+                  <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number">${category.brands}</div>
+                  <div class="stat-label">Brands</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number text-success">${category.discount}</div>
+                  <div class="stat-label">Offer</div>
+                </div>
+              </div>
+              <a href="${category.link}" class="shop-now-btn" onclick="event.stopPropagation()">
+                <i class="fas fa-shopping-bag me-2"></i>Shop Now
+              </a>
+            </div>
+          `;
+          
+          grid.appendChild(col);
+        });
+        
+        // Reinitialize AOS for new elements
+        AOS.refresh();
+      }, 800);
+    }
+
+    // Navigate to Category
+    function navigateToCategory(link, categoryId) {
+      // Store selected category in localStorage
+      localStorage.setItem('selectedCategory', categoryId);
+      window.location.href = link;
+    }
+
+    // Search Categories
+    document.getElementById('categorySearch').addEventListener('input', function(e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const cards = document.querySelectorAll('.category-card');
+      
+      cards.forEach(card => {
+        const title = card.querySelector('.category-title').textContent.toLowerCase();
+        const description = card.querySelector('.category-description').textContent.toLowerCase();
+        
+        if (title.includes(searchTerm) || description.includes(searchTerm)) {
+          card.parentElement.style.display = 'block';
+        } else {
+          card.parentElement.style.display = 'none';
+        }
+      });
+    });
+
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    }
+
+    // Load Dark Mode Preference
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // Update Cart Count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCategories();
+      updateCartCount();
+    });
+
+    // Handle navigation from index.html categories
+    window.addEventListener('load', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const category = urlParams.get('category');
+      
+      if (category) {
+        // Scroll to specific category if parameter is provided
+        setTimeout(() => {
+          const categoryCard = document.querySelector(`[data-category="${category}"]`);
+          if (categoryCard) {
+            categoryCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            categoryCard.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+              categoryCard.style.transform = '';
+            }, 500);
+          }
+        }, 1000);
+      }
+    });
+  </script>
+</body>
+</html>

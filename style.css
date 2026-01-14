@@ -1,0 +1,430 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: white !important;
+}
+
+#search {
+  border-radius: 25px;
+  border: none;
+  padding: 0.5rem 1rem;
+  margin: 0 1rem;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+}
+
+.icons i {
+  cursor: pointer;
+}
+
+#cartCount {
+  background: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 12px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+  url('https://images.unsplash.com/photo-1441986300917-64674bd600d8') center/cover;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-top: 80px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+.hero .btn {
+  background: #ff6b6b;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 30px;
+}
+
+/* ================= CATEGORIES ================= */
+.categories img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.categories img:hover {
+  transform: scale(1.1);
+}
+
+/* ================= PRODUCTS ================= */
+.product-card {
+  background: white;
+  border-radius: 15px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card .price {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+.product-card button {
+  background: linear-gradient(135deg,#ff6b6b,#feca57);
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 25px;
+  width: 100%;
+}
+
+/* ================= FLASH SALE ================= */
+.flash-sale {
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color: white;
+  padding: 4rem 0;
+}
+
+/* ================= TESTIMONIAL ================= */
+.testimonial-card {
+  background: linear-gradient(135deg,#f093fb,#f5576c);
+  color: white;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* ================= NEWSLETTER ================= */
+.newsletter {
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color: white;
+  padding: 4rem 0;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #333;
+  color: #ccc;
+  padding: 3rem 0;
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+  background: #121212;
+  color: white;
+}
+
+body.dark-mode footer {
+  background: #111;
+}
+
+.payment-box{
+  background:#1e1e1e;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(0,255,0,0.4);
+}
+
+.success-bg{
+  background:linear-gradient(135deg,#00c853,#009688);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.success-box{
+  background:#fff;
+  padding:40px;
+  border-radius:20px;
+  width:350px;
+  animation:pop 0.6s ease;
+}
+
+.checkmark{
+  font-size:60px;
+  color:#00c853;
+  animation:tick 1s infinite alternate;
+}
+
+@keyframes pop{
+  from{transform:scale(0.6)}
+  to{transform:scale(1)}
+}
+
+@keyframes tick{
+  from{transform:scale(1)}
+  to{transform:scale(1.2)}
+}
+
+.order-details{
+  background:#f2f2f2;
+  padding:15px;
+  border-radius:10px;
+}
+/* Background */
+.success-bg{
+  min-height:100vh;
+  background:linear-gradient(135deg,#00c853,#00bfa5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* Glow Effect */
+.glow-circle{
+  position:absolute;
+  width:450px;
+  height:450px;
+  background:rgba(255,255,255,0.15);
+  border-radius:50%;
+  filter:blur(80px);
+  animation:float 6s infinite alternate;
+}
+
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(-50px)}
+}
+
+/* Success Box */
+.success-box{
+  background:#fff;
+  padding:40px;
+  width:360px;
+  border-radius:25px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.3);
+  animation:scaleUp 0.6s ease;
+  z-index:2;
+}
+
+@keyframes scaleUp{
+  from{transform:scale(0.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* Check Icon */
+.checkmark{
+  width:90px;
+  height:90px;
+  background:linear-gradient(135deg,#00c853,#00bfa5);
+  color:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  margin:auto;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(0,200,83,0.6)}
+  100%{box-shadow:0 0 0 20px rgba(0,200,83,0)}
+}
+
+/* Order Info */
+.order-details{
+  background:#f8f9fa;
+  border-radius:15px;
+  padding:15px;
+  font-size:14px;
+}
+
+/* Buttons */
+.success-box .btn{
+  border-radius:30px;
+  padding:8px 18px;
+  transition:0.3s;
+}
+
+.success-box .btn:hover{
+  transform:scale(1.1);
+}
+
+/* Payment Background */
+.payment-bg{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Payment Box */
+.payment-box{
+  background:#999494;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(0,255,255,0.3);
+  animation:slideUp 0.6s ease;
+}
+
+@keyframes slideUp{
+  from{transform:translateY(40px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+/* Secure Icon */
+.secure-icon{
+  font-size:35px;
+  color:#00e676;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* Summary Box */
+.summary-box{
+  background:#efeaea;
+  padding:15px;
+  border-radius:12px;
+  font-size:14px;
+}
+
+/* Payment Options */
+.payment-option{
+  background:#cecbcb;
+  padding:12px;
+  border-radius:12px;
+  margin-top:10px;
+  cursor:pointer;
+  transition:0.3s;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.payment-option i{
+  font-size:20px;
+  color:#00e5ff;
+}
+
+.payment-option:hover,
+.payment-option.active{
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:#fff;
+  transform:scale(1.03);
+}
+
+/* Pay Button */
+.btn-pay{
+  background:linear-gradient(135deg,#00e676,#00c853);
+  color:#000;
+  font-weight:600;
+  border-radius:30px;
+  padding:10px;
+  transition:0.3s;
+}
+
+.btn-pay:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 20px rgba(0,255,0,0.6);
+}
+/* Loader Overlay */
+.loader-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+/* Loader Box */
+.loader-box{
+  background:#111;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 0 30px rgba(0,255,0,0.4);
+  animation:zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn{
+  from{transform:scale(0.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* Orders */
+.order-card{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.08);
+  margin-bottom:15px;
+}
+
+/* Tracking */
+.tracking-box{
+  display:flex;
+  justify-content:space-between;
+  margin-top:40px;
+}
+
+.track-step{
+  text-align:center;
+  width:25%;
+  opacity:0.4;
+}
+
+.track-step i{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.track-step.active{
+  color:green;
+  opacity:1;
+}

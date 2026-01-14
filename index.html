@@ -1,0 +1,1257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleCart | Fashion Store</title>
+  <meta name="description" content="Discover the latest fashion trends at StyleCart. Shop dresses, jackets, shoes, and more with amazing deals!">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+   <link rel="stylesheet" href="css/style.css">
+   <script src="js/script.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+  .cursor {
+  cursor: pointer;
+}
+
+.navbar .fa {
+  font-size: 18px;
+}
+
+.navbar-brand {
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.nav-link:hover {
+  color: #feca57 !important;
+}
+
+.form-control-sm {
+  border-radius: 20px;
+}
+    /* Hero */
+    .hero {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+  url('./images/heros.jpg')
+  no-repeat center center;
+  background-size: cover;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  /* ❌ margin-top REMOVE */
+}
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+    }
+    .hero .btn {
+      background: #ff6b6b;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .hero .btn:hover {
+      background: #e74c3c;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Categories */
+    .categories img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .categories img:hover {
+      transform: scale(1.1);
+    }
+    .categories p {
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Product Cards */
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      text-align: center;
+      padding: 1rem;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .product-card h6 {
+      font-weight: 600;
+      margin: 1rem 0 0.5rem;
+    }
+    .product-card .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ff6b6b;
+      margin-bottom: 1rem;
+    }
+    .product-card button {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    .product-card button:hover {
+      background: linear-gradient(135deg, #e74c3c, #f39c12);
+      transform: scale(1.05);
+    }
+
+    /* Flash Sale */
+    .flash-sale {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 4rem 0;
+    }
+    .flash-sale h3 {
+      margin-bottom: 1rem;
+    }
+    .flash-sale h2 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    .testimonial-card p {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      color: white;
+      padding: 4rem 0;
+    }
+    .newsletter input {
+      border-radius: 25px;
+      border: none;
+      padding: 12px 20px;
+      margin-right: 1rem;
+      width: 300px;
+    }
+    .newsletter button {
+      background: #ff6b6b;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .newsletter button:hover {
+      background: #e74c3c;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: #333;
+      color: #ccc;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    footer p {
+      margin: 0;
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background-color: #121212;
+      color: #ffffff;
+    }
+    body.dark-mode .navbar {
+      background: linear-gradient(135deg, #333, #555);
+    }
+    body.dark-mode .product-card, body.dark-mode .testimonial-card {
+      background: #333;
+      color: #fff;
+    }
+    body.dark-mode .categories p {
+      color: #fff;
+    }
+    body.dark-mode footer {
+      background: #111;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+      #search {
+        width: 60% !important;
+        margin: 0 0.5rem;
+      }
+      .newsletter input {
+        width: 200px;
+      }
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Flash Sale */
+    .flash-sale {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      color: white;
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .flash-sale::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+      background-size: cover;
+      opacity: 0.1;
+      z-index: 0;
+    }
+    .flash-sale h3 {
+      margin-bottom: 1rem;
+      font-weight: 600;
+      z-index: 1;
+      position: relative;
+    }
+    .flash-sale h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      z-index: 1;
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Testimonial */
+    .testimonial-section {
+      background: #fff;
+      padding: 4rem 0;
+    }
+    .testimonial-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      margin-bottom: 2rem;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+    .testimonial-card .stars {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .testimonial-card p {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .testimonial-card small {
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+    }
+    .newsletter h3 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .newsletter p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+    .newsletter .input-group {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .newsletter input {
+      border-radius: 25px 0 0 25px;
+      border: none;
+      padding: 12px 20px;
+      flex: 1;
+    }
+    .newsletter button {
+      background: #ff6b6b;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 0 25px 25px 0;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      color: white;
+    }
+    .newsletter button:hover {
+      background: #e74c3c;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: #333;
+      color: #ccc;
+      padding: 3rem 0;
+      text-align: center;
+    }
+    footer .container {
+      max-width: 1200px;
+    }
+    footer h5 {
+      color: #ff6b6b;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    footer li {
+      margin-bottom: 0.5rem;
+    }
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer a:hover {
+      color: #ff6b6b;
+    }
+    footer .social-icons {
+      margin-top: 2rem;
+    }
+    footer .social-icons a {
+      margin: 0 1rem;
+      font-size: 1.5rem;
+      color: #ccc;
+      transition: color 0.3s ease;
+    }
+    footer .social-icons a:hover {
+      color: #ff6b6b;
+    }
+    footer hr {
+      border-color: #555;
+      margin: 2rem 0;
+    }
+    footer p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Dark Mode */
+    body.dark-mode .flash-sale {
+      background: linear-gradient(135deg, #333, #555);
+    }
+    body.dark-mode .testimonial-section {
+      background: #222;
+    }
+    body.dark-mode .newsletter {
+      background: linear-gradient(135deg, #222, #444);
+    }
+    body.dark-mode footer {
+      background: #111;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .flash-sale h2 {
+        font-size: 2rem;
+      }
+      .newsletter .input-group {
+        flex-direction: column;
+      }
+      .newsletter input {
+        border-radius: 25px;
+        margin-bottom: 1rem;
+      }
+      .newsletter button {
+        border-radius: 25px;
+      }
+      footer .row > div {
+        margin-bottom: 2rem;
+      }
+    }
+    .categories img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.category-card {
+  padding: 10px;
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.category-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.category-card p {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.category-card {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 20px;
+  transition: 0.4s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+}
+
+.category-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.product-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top" data-aos="fade-down">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" href="index.html">
+      Style<span class="text-warning">Cart</span>
+    </a>
+
+    <!-- Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Content -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Menu -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="product.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="sale.html">Sale</a></li>
+
+        <!-- My Orders (NEW) -->
+        <li class="nav-item">
+          <a class="nav-link" href="my-order.html">
+            <i class="fa-solid fa-box-open me-1"></i> My Orders
+          </a>
+        </li>
+      </ul>
+
+      <!-- Search -->
+      <form class="d-flex me-3">
+        <input class="form-control form-control-sm" type="search"
+               placeholder="Search products..." onkeyup="searchProduct()">
+      </form>
+
+      <!-- Icons -->
+      <div class="d-flex align-items-center gap-3 text-white">
+
+        <!-- Dark Mode -->
+        <i class="fa fa-moon cursor" onclick="toggleDark()" title="Dark Mode"></i>
+
+        <!-- Wishlist -->
+         <div>
+        <a href="Wishlist.html" class="position-relative cursor" onclick="openWishlist()">
+          <i class="fa fa-heart"></i>
+        </a>
+         </div>
+        <!-- Cart --><div>
+        <a href="cart.html" class="position-relative text-white text-decoration-none">
+          <i class="fa fa-shopping-cart"></i>
+          <span id="cartCount"
+                class="badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+        </div>
+        <!-- User Section -->
+        <div id="userArea">
+          <a href="login.html" class="btn btn-sm btn-outline-light">Login</a>
+        </div>
+
+        <!-- Checkout -->
+        <a href="checkout.html" class="btn btn-sm btn-warning text-dark fw-bold">
+          Checkout
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- Wishlist Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="wishlistLabel">Wishlist</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body" id="wishlistItems">
+    <!-- Wishlist items will appear here -->
+  </div>
+</div>
+
+<!-- Cart Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="cartOffcanvasLabel">Your Cart</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartItems"></div>
+    <hr>
+    <h5>Total: ₹<span id="cartTotal">0</span></h5>
+    <button class="btn btn-primary w-100 mt-2" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" data-aos="zoom-in">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content container">
+    <span class="badge">🔥 Limited Offer</span>
+    <h1>Flat <span>50%</span> OFF</h1>
+    <p>Discover the New Fashion Collection</p>
+
+    <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="scrollToProducts()">Shop Now</button>
+      <button class="btn btn-outline-light">Explore</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== CATEGORIES ===== -->
+<section class="container my-5" data-aos="fade-up">
+  <h3 class="text-center mb-4 fw-bold">Shop by Category</h3>
+
+  <div class="row text-center categories g-4">
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="women" onclick="window.location.href='categories.html?category=women'">
+        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=300&q=80">
+        <p>Women</p>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="men" onclick="window.location.href='categories.html?category=men'">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80">
+        <p>Men</p>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="shoes" onclick="window.location.href='categories.html?category=shoes'">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=300&q=80">
+        <p>Shoes</p>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="bags" onclick="window.location.href='categories.html?category=bags'">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=300&q=80">
+        <p>Bags</p>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="watches" onclick="window.location.href='categories.html?category=watches'">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=300&q=80">
+        <p>Watches</p>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="accessories" onclick="window.location.href='categories.html?category=accessories'">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=300&q=80">
+        <p>Accessories</p>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="kids" onclick="window.location.href='categories.html?category=kids'">
+        <img src="/images/kids.jpg">
+        <p>Kids</p>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="category-card" data-category="beauty" onclick="window.location.href='categories.html?category=beauty'">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=300&q=80">
+        <p>Beauty</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container my-5">
+  <h3 class="text-center mb-4 fw-bold">Products</h3>
+
+  <div class="row g-4">
+
+    <!-- Product 1 -->
+    <div class="col-md-3 product-card" data-category="women">
+      <div class="card">
+        <img src="/images/woman.jpg" alt="Women Dress">
+        <div class="card-body text-center">
+          <h6>Women Dress</h6>
+          <p>₹999</p>
+          <button class="btn btn-success w-100" onclick="orderNow('Women Dress', 999, 'https://images.unsplash.com/photo-1520974735194-6c6b8a7f3e9a')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-md-3 product-card" data-category="men">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322" alt="Men Jacket">
+        <div class="card-body text-center">
+          <h6>Men Jacket</h6>
+          <p>₹1499</p>
+          <button class="btn btn-success w-100" onclick="orderNow('Men Jacket', 1499, 'https://images.unsplash.com/photo-1521334884684-d80222895322')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-md-3 product-card" data-category="shoes">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Shoes">
+        <div class="card-body text-center">
+          <h6>Shoes</h6>
+          <p>₹1999</p>
+          <button class="btn btn-success w-100" onclick="orderNow('Shoes', 1999, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-md-3 product-card" data-category="beauty">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" alt="Beauty Kit">
+        <div class="card-body text-center">
+          <h6>Beauty Kit</h6>
+          <p>₹799</p>
+          <button class="btn btn-success w-100" onclick="orderNow('Beauty Kit', 799, 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9')">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products" class="container my-5" data-aos="fade-up">
+  <h3 class="mb-4">Trending Products</h3>
+  <div class="row g-4" id="productList">
+
+    <div class="col-md-3 product-card" data-aos="flip-left">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Stylish Dress">
+      <h6>Stylish Dress</h6>
+      <p class="price">₹999</p>
+      <button onclick="addToCart('Stylish Dress', 999)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Stylish Dress', 999, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+    <div class="col-md-3 product-card" data-aos="flip-left" data-aos-delay="100">
+      <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Winter Jacket">
+      <h6>Winter Jacket</h6>
+      <p class="price">₹1499</p>
+      <button onclick="addToCart('Winter Jacket', 1499)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Winter Jacket', 1499, 'https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+    <div class="col-md-3 product-card" data-aos="flip-left" data-aos-delay="200">
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Fashion Heels">
+      <h6>Fashion Heels</h6>
+      <p class="price">₹1299</p>
+      <button onclick="addToCart('Fashion Heels', 1299)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Fashion Heels', 1299, 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+    <div class="col-md-3 product-card" data-aos="flip-left" data-aos-delay="300">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Hand Bag">
+      <h6>Hand Bag</h6>
+      <p class="price">₹1799</p>
+      <button onclick="addToCart('Hand Bag', 1799)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Hand Bag', 1799, 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+    <!-- Additional Products -->
+    <div class="col-md-3 product-card" data-aos="flip-right">
+      <img src="/images/casual.jpg" alt="Casual Shirt">
+      <h6>Casual Shirt</h6>
+      <p class="price">₹799</p>
+      <button onclick="addToCart('Casual Shirt', 799)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Casual Shirt', 799, 'https://images.unsplash.com/photo-1506629905607-0b5b8b5e4b4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+    <div class="col-md-3 product-card" data-aos="flip-right" data-aos-delay="100">
+      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Denim Jeans">
+      <h6>Denim Jeans</h6>
+      <p class="price">₹1199</p>
+      <button onclick="addToCart('Denim Jeans', 1199)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Denim Jeans', 1199, 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+    <div class="col-md-3 product-card" data-aos="flip-right" data-aos-delay="200">
+      <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sneakers">
+      <h6>Sneakers</h6>
+      <p class="price">₹999</p>
+      <button onclick="addToCart('Sneakers', 999)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Sneakers', 999, 'https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+    <div class="col-md-3 product-card" data-aos="flip-right" data-aos-delay="300">
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Backpack">
+      <h6>Backpack</h6>
+      <p class="price">₹899</p>
+      <button onclick="addToCart('Backpack', 899)">Add to Cart</button>
+      <button class="btn btn-success w-100 mt-1" onclick="orderNow('Backpack', 899, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">Order Now</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Quick View Modal -->
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="quickViewLabel">Product Name</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex gap-3 flex-column flex-md-row">
+        <img id="quickViewImg" src="" class="img-fluid" style="max-width:300px; border-radius:10px;">
+        <div>
+          <h6 id="quickViewName"></h6>
+          <p id="quickViewDesc">This is a stylish product perfect for your collection.</p>
+          <p class="price" id="quickViewPrice">₹999</p>
+          <div class="mb-3">
+            Quantity: <input type="number" id="quickViewQty" value="1" min="1" style="width:60px;">
+          </div>
+          <button class="btn btn-primary" id="quickViewAddBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== FLASH SALE ===== -->
+<section class="flash-sale text-center" data-aos="fade-up">
+  <div class="container">
+    <h3>Flash Sale Ends In</h3>
+    <h2 id="timer">60:00</h2>
+  </div>
+</section>
+<!-- ===== TESTIMONIAL ===== -->
+<section class="testimonial-section" data-aos="fade-up">
+  <div class="container">
+    <h3 class="text-center mb-5">Customer Reviews</h3>
+    <div class="row">
+      <div class="col-md-4" data-aos="flip-up">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Amazing Quality and Style! I love the trendy designs."</p>
+          <small>- Sarah J.</small>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-up" data-aos-delay="100">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Fast Delivery and Great Customer Service! Highly recommend."</p>
+          <small>- Mike C.</small>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-up" data-aos-delay="200">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Best Prices and Trendy Items! My go-to fashion store."</p>
+          <small>- Emily D.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter" data-aos="fade-up">
+  <div class="container">
+    <h3>Get 10% OFF on Your First Purchase</h3>
+    <p>Subscribe to our newsletter for exclusive deals and updates!</p>
+    <div class="input-group">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer data-aos="fade-in">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3 col-md-6">
+        <h5>StyleCart</h5>
+        <p>Your ultimate destination for trendy fashion. Shop with confidence!</p>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Follow Us</h5>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <p>&copy; 2024 StyleCart. All rights reserved. | Made with ❤️ for fashion lovers.</p>
+  </div>
+  <!-- Login/Signup Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginLabel">Login / Signup</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="Enter email">
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Enter password">
+        </div>
+        <button class="btn btn-primary w-100" onclick="login()">Login</button>
+        <button class="btn btn-secondary w-100 mt-2" onclick="signup()">Signup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Checkout Modal -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title" id="checkoutLabel">Checkout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="checkoutItems"></div>
+        <hr>
+        <h5>Total: ₹<span id="checkoutTotal">0</span></h5>
+        <div class="mb-3">
+          <label>Full Name</label>
+          <input type="text" id="shippingName" class="form-control" placeholder="Enter your name">
+        </div>
+        <div class="mb-3">
+          <label>Address</label>
+          <input type="text" id="shippingAddress" class="form-control" placeholder="Enter shipping address">
+        </div>
+        <div class="mb-3">
+          <label>Phone</label>
+          <input type="text" id="shippingPhone" class="form-control" placeholder="Enter phone number">
+        </div>
+        <button class="btn btn-success w-100" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // ===============================
+  // Initialize AOS
+  // ===============================
+  AOS.init({ duration: 1000 });
+
+const heroText = document.querySelector('.hero-content h1');
+heroText.classList.add('aos-animate');
+  // ===============================
+  // Flash Sale Countdown Timer
+  // ===============================
+
+  let timeLeft = 60 * 60; // 60 minutes in seconds
+  const timerElement = document.getElementById('timer');
+
+  function updateTimer() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    if (timeLeft > 0) timeLeft--;
+    else clearInterval(timerInterval);
+  }
+  const timerInterval = setInterval(updateTimer, 1000);
+  updateTimer();
+
+  // ===============================
+  // Newsletter Subscription
+  // ===============================
+  
+  document.querySelector('.newsletter button').addEventListener('click', () => {
+    const email = document.querySelector('.newsletter input').value.trim();
+    if (email) {
+      alert('Thank you for subscribing! Check your email for 10% off.');
+      document.querySelector('.newsletter input').value = '';
+    } else {
+      alert('Please enter a valid email address.');
+    }
+  });
+
+  // ===============================
+  // Cart Management
+  // ===============================
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  function updateCartCount() {
+    document.getElementById('cartCount').textContent = cart.length;
+  }
+
+  function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) existing.qty += 1;
+    else cart.push({ name, price, qty: 1 });
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    alert(`${name} added to cart!`);
+  }
+
+  function removeFromCart(name) {
+    cart = cart.filter(item => item.name !== name);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+    updateCartCount();
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    container.innerHTML = '';
+    let total = 0;
+    if (cart.length === 0) container.innerHTML = '<p>Your cart is empty.</p>';
+
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      const div = document.createElement('div');
+      div.className = 'd-flex justify-content-between align-items-center mb-2';
+      div.innerHTML = `
+        <span>${item.name} x ${item.qty}</span>
+        <span>₹${item.price * item.qty} <i class="fa fa-trash text-danger" style="cursor:pointer;" onclick="removeFromCart('${item.name}')"></i></span>
+      `;
+      container.appendChild(div);
+    });
+    document.getElementById('cartTotal').textContent = total;
+  }
+
+  function openCart() {
+    renderCart();
+    new bootstrap.Offcanvas(document.getElementById('cartOffcanvas')).show();
+  }
+
+  updateCartCount();
+
+  // ===============================
+  // Wishlist Management
+  // ===============================
+  let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+  function updateWishlistCount() {
+    document.getElementById('wishlistCount').textContent = wishlist.length;
+  }
+
+  function toggleWishlist(name, price, img) {
+    const existing = wishlist.find(item => item.name === name);
+    if (existing) {
+      wishlist = wishlist.filter(item => item.name !== name);
+      alert(`${name} removed from wishlist`);
+    } else {
+      wishlist.push({ name, price, img });
+      alert(`${name} added to wishlist`);
+    }
+    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    updateWishlistCount();
+  }
+
+  function openWishlist() {
+    const container = document.getElementById('wishlistItems');
+    container.innerHTML = '';
+    if (wishlist.length === 0) container.innerHTML = '<p>Your wishlist is empty.</p>';
+
+    wishlist.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'd-flex justify-content-between align-items-center mb-2';
+      div.innerHTML = `
+        <img src="${item.img}" width="50" height="50" style="object-fit:cover; border-radius:5px;">
+        <span>${item.name} - ₹${item.price}</span>
+        <i class="fa fa-trash text-danger" style="cursor:pointer;" onclick="toggleWishlist('${item.name}',${item.price},'${item.img}')"></i>
+      `;
+      container.appendChild(div);
+    });
+    new bootstrap.Offcanvas(document.getElementById('wishlistOffcanvas')).show();
+  }
+
+  updateWishlistCount();
+
+  // ===============================
+  // Quick View Modal
+  // ===============================
+  function openQuickView(name, price, img) {
+    document.getElementById('quickViewName').textContent = name;
+    document.getElementById('quickViewLabel').textContent = name;
+    document.getElementById('quickViewPrice').textContent = `₹${price}`;
+    document.getElementById('quickViewImg').src = img;
+    document.getElementById('quickViewQty').value = 1;
+
+    document.getElementById('quickViewAddBtn').onclick = () => {
+      const qty = parseInt(document.getElementById('quickViewQty').value);
+      for (let i = 0; i < qty; i++) addToCart(name, price);
+      bootstrap.Modal.getInstance(document.getElementById('quickViewModal')).hide();
+    };
+
+    new bootstrap.Modal(document.getElementById('quickViewModal')).show();
+  }
+
+  // ===============================
+  // User Login/Signup
+  // ===============================
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+  let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+  function openLoginModal() {
+    new bootstrap.Modal(document.getElementById('loginModal')).show();
+  }
+
+  function signup() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    if (!email || !password) { alert('Enter email and password'); return; }
+
+    if (users.find(u => u.email === email)) { alert('User already exists, please login.'); return; }
+
+    users.push({ email, password });
+    localStorage.setItem('users', JSON.stringify(users));
+    alert('Signup successful! Please login.');
+  }
+
+  function login() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (user) {
+      currentUser = { email };
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      document.getElementById('userName').textContent = email.split('@')[0];
+      alert('Login successful!');
+      bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+    } else alert('Invalid credentials');
+  }
+
+  function logout() {
+    currentUser = null;
+    localStorage.removeItem('currentUser');
+    document.getElementById('userName').textContent = '';
+    alert('Logged out successfully!');
+  }
+
+  if (currentUser) document.getElementById('userName').textContent = currentUser.email.split('@')[0];
+
+  // ===============================
+  // Checkout & Place Order
+  // ===============================
+  function openCheckout() {
+    const container = document.getElementById('checkoutItems');
+    container.innerHTML = '';
+    let total = 0;
+
+    if (cart.length === 0) container.innerHTML = '<p>Your cart is empty.</p>';
+
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      const div = document.createElement('div');
+      div.className = 'd-flex justify-content-between mb-2';
+      div.textContent = `${item.name} x ${item.qty} - ₹${item.price * item.qty}`;
+      container.appendChild(div);
+    });
+
+    document.getElementById('checkoutTotal').textContent = total;
+    new bootstrap.Modal(document.getElementById('checkoutModal')).show();
+  }
+
+  function placeOrder() {
+    const name = document.getElementById('shippingName').value.trim();
+    const address = document.getElementById('shippingAddress').value.trim();
+    const phone = document.getElementById('shippingPhone').value.trim();
+
+    if (!name || !address || !phone) { alert('Please fill all shipping details.'); return; }
+
+    alert(`Thank you ${name}! Your order has been placed successfully.`);
+    cart = [];
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+  }
+  const categories = document.querySelectorAll('.category-card');
+  const products = document.querySelectorAll('.product-card');
+
+  categories.forEach(category => {
+    category.addEventListener('click', () => {
+      const selected = category.dataset.category;
+
+      products.forEach(product => {
+        product.style.display =
+          product.dataset.category === selected ? "block" : "none";
+      });
+    });
+  });
+ 
+  function orderNow(name, price, img) {
+    window.location.href = `order.html?name=${encodeURIComponent(name)}&price=${price}&img=${encodeURIComponent(img)}`;
+  }
+    function orderNow(name, price, img) {
+    // Redirect to order page with product info
+    window.location.href = `order.html?name=${encodeURIComponent(name)}&price=${price}&img=${encodeURIComponent(img)}`;
+  }
+</script>
+  </script>
+  </body>
+  </html>

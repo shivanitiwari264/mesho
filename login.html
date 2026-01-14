@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | StyleCart</title>
+  <meta name="description" content="Login to your StyleCart account to access personalized shopping, wishlist, and order history.">
+  <meta name="keywords" content="login, authentication, e-commerce, StyleCart, account">
+  <meta name="author" content="StyleCart Team">
+  <meta property="og:title" content="Login | StyleCart">
+  <meta property="og:description" content="Login to your StyleCart account to access personalized shopping, wishlist, and order history.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80">
+  <meta property="og:url" content="https://stylecart.com/login">
+  <link rel="canonical" href="https://stylecart.com/login">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0eaea, #feca57);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Auth Box */
+    .auth-box {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      padding: 3rem;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .auth-box h3 {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+    .auth-box .form-control {
+      border-radius: 25px;
+      border: 1px solid #ddd;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+    .auth-box .form-control:focus {
+      border-color: #ff6b6b;
+      box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+    }
+    .auth-box .btn {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.3s ease;
+      color: white;
+    }
+    .auth-box .btn:hover {
+      background: linear-gradient(135deg, #e74c3c, #f39c12);
+      transform: scale(1.05);
+    }
+    .auth-box p {
+      margin-top: 1.5rem;
+      color: #666;
+    }
+    .auth-box a {
+      color: #ff6b6b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .auth-box a:hover {
+      text-decoration: underline;
+    }
+    .auth-box .form-check {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    .auth-box .forgot-password {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+    .auth-box .forgot-password a {
+      font-size: 0.9rem;
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background: linear-gradient(135deg, #333, #555);
+    }
+    body.dark-mode .auth-box {
+      background: #333;
+      color: #fff;
+    }
+    body.dark-mode .auth-box .form-control {
+      background: #444;
+      color: #fff;
+      border-color: #555;
+    }
+    body.dark-mode .auth-box .form-control:focus {
+      border-color: #ff6b6b;
+    }
+
+    /* Loader */
+    .loader {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #ff6b6b;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 3000;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .auth-box {
+        padding: 2rem;
+        margin: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="spinner"></div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="auth-box" data-aos="zoom-in">
+  <h3>Login to StyleCart</h3>
+  <form id="loginForm">
+    <input type="email" class="form-control" id="email" placeholder="Email" required>
+    <input type="password" class="form-control" id="password" placeholder="Password" required>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="rememberMe">
+      <label class="form-check-label" for="rememberMe">
+        Remember me
+      </label>
+    </div>
+    <div class="forgot-password">
+      <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+    </div>
+    <button type="submit" class="btn">Login</button>
+  </form>
+  <p>New user? <a href="register.html">Register here</a></p>
+  <div class="mt-3">
+    <button class="btn btn-outline-secondary w-100" onclick="toggleDark()"><i class="fa fa-moon"></i> Toggle Dark Mode</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({ duration: 1000 });
+
+  // Dark Mode
+  function toggleDark() {
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+  }
+
+  // Load Dark Mode
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+  }
+
+  // Toast Function
+  function showToast(message, type = 'success') {
+    const toastContainer = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white bg-${type} border-0`;
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+      <div class="d-flex">
+        <div class="toast-body">${message}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    `;
+    toastContainer.appendChild(toast);
+    const bsToast = new bootstrap.Toast(toast);
+    bsToast.show();
+    setTimeout(() => toast.remove(), 5000);
+  }
+
+  // Loader
+  function showLoader() {
+    document.getElementById('loader').style.display = 'flex';
+  }
+
+  function hideLoader() {
+    document.getElementById('loader').style.display = 'none';
+  }
+
+  // Login Functionality
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+  let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showLoader();
+    setTimeout(() => {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        currentUser = { email };
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        if (document.getElementById('rememberMe').checked) {
+          localStorage.setItem('rememberUser', JSON.stringify({ email, password }));
+        }
+        showToast('Login successful! Redirecting to dashboard...', 'success');
+        setTimeout(() => {
+          window.location.href = 'index.html'; // Redirect to dashboard (index.html)
+        }, 2000);
+      } else {
+        showToast('Invalid email or password.', 'danger');
+      }
+      hideLoader();
+    }, 1000);
+  });
+
+  // Load Remembered User
+  const remembered = JSON.parse(localStorage.getItem('rememberUser'));
+  if (remembered) {
+    document.getElementById('email').value = remembered.email;
+    document.getElementById('password').value = remembered.password;
+    document.getElementById('rememberMe').checked = true;
+  }
+
+  // Forgot Password
+  function forgotPassword() {
+    const email = document.getElementById('email').value.trim();
+    if (!email) {
+      showToast('Please enter your email first.', 'warning');
+      return;
+    }
+    showToast('Password reset link sent to your email.', 'info');
+    // In a real app, send reset email
+  }
+
+  // If already logged in, redirect to dashboard
+  if (currentUser) {
+    window.location.href = 'index.html';
+  }
+</script>
+
+</body>
+</html>

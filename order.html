@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Now | StyleCart</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .animated-bg::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+      animation: gradientShift 8s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+    }
+
+    /* Floating Elements */
+    .floating-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-elements div {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 15s infinite ease-in-out;
+    }
+
+    .floating-elements div:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .floating-elements div:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      right: 15%;
+      animation-delay: 3s;
+    }
+
+    .floating-elements div:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 6s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-30px) rotate(180deg);
+      }
+    }
+
+    /* Main Container */
+    .main-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+      padding: 60px;
+      margin: 60px auto;
+      max-width: 1000px;
+      position: relative;
+      animation: slideUp 1s ease-out;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(80px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header */
+    .order-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .order-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+
+    .order-header p {
+      font-size: 1.3rem;
+      color: #666;
+      font-weight: 400;
+    }
+
+    /* Product Section */
+    .product-section {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 25px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(102, 126, 234, 0.1);
+      transition: all 0.4s ease;
+    }
+
+    .product-section:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .product-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.05), transparent);
+      transition: left 0.8s ease;
+    }
+
+    .product-section:hover::before {
+      left: 100%;
+    }
+
+    .product-img {
+      max-width: 350px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: all 0.5s ease;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      border: 3px solid white;
+    }
+
+    .product-img:hover {
+      transform: scale(1.08) rotate(3deg);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .product-details {
+      margin-top: 30px;
+    }
+
+    .product-name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #28a745, #20c997);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 25px;
+      display: inline-block;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+      animation: pricePulse 2.5s infinite;
+    }
+
+    @keyframes pricePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 35px rgba(40, 167, 69, 0.5);
+      }
+    }
+
+    /* Form Section */
+    .form-section {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .quantity-input {
+      width: 180px;
+      height: 60px;
+      font-size: 1.4rem;
+      text-align: center;
+      border: 2px solid #e9ecef;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .quantity-input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.3rem rgba(102, 126, 234, 0.25);
+      transform: scale(1.05);
+    }
+
+    .discount-input {
+      width: 100%;
+      height: 60px;
+      border: 2px solid #e9ecef;
+      border-radius: 15px;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .discount-input:focus {
+      border-color: #28a745;
+      box-shadow: 0 0 0 0.3rem rgba(40, 167, 69, 0.25);
+    }
+
+    .discount-hint {
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Total Section */
+    .total-section {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-radius: 25px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .total-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: shimmer 4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      }
+      100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+      }
+    }
+
+    .total-amount {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .discount-message {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    /* Pay Button */
+    .pay-button {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 20px 60px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 15px 35px rgba(40, 167, 69, 0.3);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pay-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.8s ease;
+    }
+
+    .pay-button:hover::before {
+      left: 100%;
+    }
+
+    .pay-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 45px rgba(40, 167, 69, 0.4);
+    }
+
+    /* Features Section */
+    .features-section {
+      margin-top: 50px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      border: 2px solid transparent;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border-color: #667eea;
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      color: #667eea;
+      margin-bottom: 20px;
+      display: block;
+      animation: iconBounce 3s ease-in-out infinite;
+    }
+
+    .feature-card:nth-child(2) .feature-icon {
+      animation-delay: 0.5s;
+    }
+
+    .feature-card:nth-child(3) .feature-icon {
+      animation-delay: 1s;
+    }
+
+    .feature-card:nth-child(4) .feature-icon {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .feature-title {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .feature-desc {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      margin-top: 50px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .stars {
+      color: #ffc107;
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .review-text {
+      color: #333;
+      font-style: italic;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .review-author {
+      color: #666;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .loading-content {
+      text-align: center;
+      color: white;
+    }
+
+    .loading-spinner {
+      width: 70px;
+      height: 70px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-top: 5px solid #28a745;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      margin: 30px 0;
+      display: none;
+    }
+
+    .progress-bar-custom {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #28a745, #20c997);
+      width: 0%;
+      transition: width 0.4s ease;
+      border-radius: 10px;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      margin-top: 30px;
+      animation: slideInUp 0.6s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .main-container {
+        margin: 30px 20px;
+        padding: 40px 30px;
+      }
+      
+      .order-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .product-img {
+        max-width: 280px;
+        height: 220px;
+      }
+      
+      .product-name {
+        font-size: 1.8rem;
+      }
+      
+      .product-price {
+        font-size: 2.2rem;
+      }
+      
+      .total-amount {
+        font-size: 2.5rem;
+      }
+      
+      .features-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .pay-button {
+        padding: 18px 40px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg"></div>
+
+<!-- Floating Elements -->
+<div class="floating-elements">
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Processing Payment...</div>
+  </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+  <div class="main-container" data-aos="fade-up">
+    
+    <!-- Order Header -->
+    <div class="order-header" data-aos="zoom-in">
+      <h1>Complete Your Order</h1>
+      <p>Review your order details and proceed to secure payment</p>
+    </div>
+
+    <!-- Product Section -->
+    <div class="product-section" data-aos="fade-right">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center">
+          <img id="productImg" src="" alt="Product" class="product-img">
+        </div>
+        <div class="col-md-6">
+          <div class="product-details">
+            <h2 class="product-name" id="productName">Product Name</h2>
+            <div class="product-price">₹<span id="productPrice">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section" data-aos="fade-left">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="form-label">Quantity</label>
+            <input type="number" id="quantity" class="form-control quantity-input" value="1" min="1" onchange="updateTotal()">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="form-label">Discount Code</label>
+            <input type="text" id="discountCode" class="form-control discount-input" placeholder="Enter discount code" oninput="applyDiscount()">
+            <div class="discount-hint">Try "SAVE10" for 10% off!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Section -->
+    <div class="total-section" data-aos="zoom-in">
+      <div class="total-amount">Total: ₹<span id="totalPrice">0</span></div>
+      <div class="discount-message" id="discountMessage"></div>
+      <button class="pay-button" onclick="processPayment()">
+        <i class="fas fa-lock me-3"></i>Secure Payment
+      </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar-custom">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+      <i class="fas fa-check-circle fa-4x mb-3"></i>
+      <h3>Order Confirmed!</h3>
+      <p>Redirecting to payment gateway...</p>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section" data-aos="fade-up">
+      <h2 class="text-center mb-4">Why Choose StyleCart?</h2>
+      <div class="features-grid">
+        <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+          <i class="fas fa-shipping-fast feature-icon"></i>
+          <div class="feature-title">Fast Delivery</div>
+          <div class="feature-desc">Free shipping on orders above ₹999</div>
+        </div>
+        <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+          <i class="fas fa-shield-alt feature-icon"></i>
+          <div class="feature-title">Secure Payment</div>
+          <div class="feature-desc">100% secure payment gateway</div>
+        </div>
+        <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
+          <i class="fas fa-undo feature-icon"></i>
+          <div class="feature-title">Easy Returns</div>
+          <div class="feature-desc">30-day hassle-free return policy</div>
+        </div>
+        <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+          <i class="fas fa-headset feature-icon"></i>
+          <div class="feature-title">24/7 Support</div>
+          <div class="feature-desc">Always here to help you</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="reviews-section" data-aos="fade-up">
+      <h2 class="text-center mb-4">Customer Reviews</h2>
+      <div class="reviews-grid">
+        <div class="review-card" data-aos="fade-right">
+          <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="review-text">"Amazing quality and super fast delivery! Highly recommended."</div>
+          <div class="review-author">- Priya Sharma</div>
+        </div>
+        <div class="review-card" data-aos="fade-left">
+          <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+          <div class="review-text">"Great products and excellent customer service."</div>
+          <div class="review-author">- Rahul Verma</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// Initialize AOS
+AOS.init({
+  duration: 1200,
+  once: true,
+  offset: 100
+});
+
+// Get order details from localStorage or URL
+let orderData = JSON.parse(localStorage.getItem('currentOrder')) || {};
+
+// If no data in localStorage, try to get from URL
+if (!orderData.name) {
+  const urlParams = new URLSearchParams(window.location.search);
+  orderData = {
+    name: urlParams.get('name') || 'Product',
+    price: parseFloat(urlParams.get('price')) || 0,
+    image: urlParams.get('img') || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
+  };
+}
+
+// Display product information
+document.getElementById('productName').textContent = orderData.name || 'Product Name';
+document.getElementById('productPrice').textContent = orderData.price || '0';
+document.getElementById('productImg').src = orderData.image || '';
+
+// Update total calculation
+function updateTotal() {
+  const quantity = parseInt(document.getElementById('quantity').value) || 1;
+  const price = orderData.price || 0;
+  let total = quantity * price;
+  
+  // Apply discount
+  const discountCode = document.getElementById('discountCode').value.toUpperCase().trim();
+  let discount = 0;
+  let discountMessage = '';
+  
+  if (discountCode === 'SAVE10') {
+    discount = total * 0.1;
+    total -= discount;
+    discountMessage = `🎉 Discount Applied: ₹${discount.toFixed(2)}`;
+  } else if (discountCode && discountCode !== '') {
+    discountMessage = '❌ Invalid discount code';
+  }
+  
+  document.getElementById('totalPrice').textContent = total.toFixed(2);
+  document.getElementById('discountMessage').textContent = discountMessage;
+}
+
+// Apply discount
+function applyDiscount() {
+  updateTotal();
+}
+
+// Process payment
+function processPayment() {
+  const quantity = parseInt(document.getElementById('quantity').value) || 1;
+  const total = parseFloat(document.getElementById('totalPrice').textContent);
+  
+  // Show loading overlay
+  document.getElementById('loadingOverlay').style.display = 'flex';
+  document.getElementById('progressContainer').style.display = 'block';
+  
+  // Animate progress bar
+  const progressFill = document.getElementById('progressFill');
+  let progress = 0;
+  const progressInterval = setInterval(() => {
+    progress += 5;
+    progressFill.style.width = progress + '%';
+    
+    if (progress >= 100) {
+      clearInterval(progressInterval);
+      
+      // Show success message
+      setTimeout(() => {
+        document.getElementById('loadingOverlay').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // Redirect to payment page after delay
+        setTimeout(() => {
+          window.location.href = `payment.html?name=${encodeURIComponent(orderData.name)}&qty=${quantity}&total=${total.toFixed(2)}`;
+        }, 2500);
+      }, 1000);
+    }
+  }, 150);
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+  updateTotal();
+});
+</script>
+
+</body>
+</html>

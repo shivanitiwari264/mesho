@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women's Collection | StyleCart</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Floating Background */
+    .floating-bg div {
+      position: absolute;
+      background: rgba(255, 154, 158, 0.2);
+      border-radius: 50%;
+      animation: float 12s infinite ease-in-out;
+    }
+
+    .floating-bg div:nth-child(1) {
+      width: 150px;
+      height: 150px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .floating-bg div:nth-child(2) {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      right: 10%;
+      animation-delay: 4s;
+    }
+
+    .floating-bg div:nth-child(3) {
+      width: 120px;
+      height: 120px;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 8s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-50px) rotate(180deg);
+      }
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: white !important;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: white;
+    }
+
+    .icons i {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .icons i:hover {
+      color: #ffd700;
+      transform: scale(1.2);
+    }
+
+    #cartCount, #wishlistCount {
+      background: #e74c3c;
+      color: white;
+      border-radius: 50%;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.8rem;
+      margin-left: -0.5rem;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-5px);
+      }
+      60% {
+        transform: translateY(-3px);
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 100px;
+      background: linear-gradient(135deg, rgba(255, 154, 158, 0.8), rgba(254, 207, 239, 0.8)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+      color: white;
+      padding: 5rem 0;
+      text-align: center;
+      border-radius: 20px;
+      margin: 120px 2rem 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero .btn {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .hero .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    /* Filters */
+    .filters {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .filter-btn {
+      background: #f8f9fa;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      margin: 0.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: #ff6b6b;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-text {
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: #ff6b6b;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-add-cart, .btn-wishlist, .btn-order {
+      flex: 1;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 8px;
+    }
+
+    .btn-add-cart {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      border: none;
+      color: white;
+    }
+
+    .btn-add-cart:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-wishlist {
+      background: #f8f9fa;
+      border: 1px solid #ddd;
+      color: #333;
+    }
+
+    .btn-wishlist:hover {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .btn-order {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      border: none;
+      color: white;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .btn-order:hover {
+      transform: scale(1.05);
+    }
+
+    .badge-sale {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #e74c3c;
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      animation: pulse 2s infinite;
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    #backToTop:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 3000;
+    }
+
+    .alert {
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      animation: slideInRight 0.5s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        margin: 120px 1rem 2rem;
+        padding: 3rem 1rem;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-bg">
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">StyleCart</a>
+    <div class="icons">
+      <i class="fa fa-moon" onclick="toggleDark()"></i>
+      <i class="fa fa-shopping-cart" onclick="openCart()"></i><span id="cartCount">0</span>
+      <i class="fa fa-heart" onclick="openWishlist()"></i><span id="wishlistCount">0</span>
+      <i class="fa fa-user" id="userIcon" onclick="openLoginModal()"></i>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" data-aos="zoom-in">
+  <div class="container">
+    <h1>Women's Collection</h1>
+    <p>Discover the latest trends in women's fashion. From elegant dresses to stylish accessories.</p>
+    <a href="#products" class="btn btn-light">Shop Now</a>
+  </div>
+</section>
+
+<div class="container" data-aos="fade-up">
+  <div class="filters">
+    <h5>Filter by Category</h5>
+    <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+    <button class="filter-btn" onclick="filterProducts('dresses')">Dresses</button>
+    <button class="filter-btn" onclick="filterProducts('tops')">Tops</button>
+    <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+    <button class="filter-btn" onclick="filterProducts('shoes')">Shoes</button>
+  </div>
+</div>
+
+<div class="container" id="products" data-aos="fade-up">
+  <div class="product-grid" id="productGrid"></div>
+</div>
+
+<button id="backToTop" onclick="scrollToTop()"><i class="fa fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration:1000 });
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+const products = [
+  {id:1,name:"Elegant Red Dress",price:2999,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"dresses",description:"Stunning red dress for special occasions."},
+  {id:2,name:"Casual White Top",price:1299,img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"tops",description:"Comfortable white top for everyday wear."},
+  {id:3,name:"Gold Necklace",price:1999,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"accessories",description:"Elegant gold necklace for elegant look."},
+  {id:4,name:"Black Heels",price:3499,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"shoes",description:"Classic black heels for formal events."},
+  {id:5,name:"Floral Maxi Dress",price:2599,img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"dresses",description:"Beautiful floral maxi dress for summer."},
+  {id:6,name:"Blue Evening Gown",price:4999,img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"dresses",description:"Elegant blue gown for evening parties."},
+  {id:7,name:"Striped T-Shirt",price:999,img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"tops",description:"Casual striped t-shirt for relaxed look."},
+  {id:8,name:"Leather Handbag",price:3999,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"accessories",description:"Premium leather handbag for women."},
+  {id:9,name:"Sneakers",price:2499,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"shoes",description:"Comfortable sneakers for daily wear."},
+  {id:10,name:"Silver Earrings",price:1599,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"accessories",description:"Beautiful silver earrings for any occasion."},
+  {id:11,name:"Cocktail Dress",price:3299,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"dresses",description:"Stylish cocktail dress for parties."},
+  {id:12,name:"Office Blouse",price:1799,img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"tops",description:"Professional blouse for office wear."},
+  {id:13,name:"Denim Jacket",price:2799,img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"tops",description:"Classic denim jacket for casual style."},
+  {id:14,name:"Running Shoes",price:2999,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"shoes",description:"Professional running shoes for fitness."},
+  {id:15,name:"Bracelet Set",price:1299,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"accessories",description:"Elegant bracelet set for women."},
+  {id:16,name:"Summer Dress",price:2299,img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"dresses",description:"Light summer dress for hot days."},
+  {id:17,name:"Tank Top",price:899,img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"tops",description:"Comfortable tank top for casual wear."},
+  {id:18,name:"Ankle Boots",price:3799,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"shoes",description:"Stylish ankle boots for winter."},
+  {id:19,name:"Sunglasses",price:1899,img:"https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"accessories",description:"Trendy sunglasses for UV protection."},
+  {id:20,name:"Party Dress",price:4499,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",category:"dresses",description:"Glamorous party dress for celebrations."}
+];
+
+function renderProducts(filter='all'){
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML="";
+  let filteredProducts = products;
+  
+  if(filter === 'new') {
+    filteredProducts = products.slice(0, 8);
+  } else if(filter === 'sale') {
+    filteredProducts = products.filter(p => p.price < 3000);
+  } else if(filter !== 'all') {
+    filteredProducts = products.filter(p=> p.category===filter);
+  }
+  
+  filteredProducts.forEach(p=>{
+    const isInCart = cart.some(item => item.id === p.id);
+    const isInWishlist = wishlist.some(item => item.id === p.id);
+    const onSale = p.price < 3000;
+    
+    const card = document.createElement("div");
+    card.className="product-card";
+    card.setAttribute('data-aos', 'zoom-in');
+    card.innerHTML=`
+      ${onSale ? '<span class="badge-sale">SALE</span>' : ''}
+      <img src="${p.img}" alt="${p.name}">
+      <div class="card-body">
+        <h5 class="card-title">${p.name}</h5>
+        <p class="card-text">${p.description || 'Stylish product for your collection.'}</p>
+        <p class="product-price">₹${p.price}</p>
+        <div class="product-actions">
+          <button class="btn-add-cart" onclick="addToCart(${p.id})">${isInCart?'Added':'Add to Cart'}</button>
+          <button class="btn-wishlist" onclick="addToWishlist(${p.id})">${isInWishlist?'❤️':'🤍'}</button>
+        </div>
+        <button class="btn-order" onclick="orderNow('${p.name}', ${p.price}, '${p.img}')">
+          <i class="fa fa-bolt"></i> Order Now
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  
+  // Reinitialize AOS for new elements
+  AOS.refresh();
+}
+
+function addToCart(id){
+  const product = products.find(p=>p.id===id);
+  if(!cart.some(item => item.id === id)) {
+    cart.push(product);
+    localStorage.setItem("cart",JSON.stringify(cart));
+    showToast(`${product.name} added to cart!`);
+  } else {
+    showToast(`${product.name} already in cart!`);
+  }
+  updateCounts();
+  renderProducts(getCurrentFilter());
+}
+
+function addToWishlist(id){
+  const product = products.find(p=>p.id===id);
+  if(!wishlist.some(item => item.id === id)) {
+    wishlist.push(product);
+    localStorage.setItem("wishlist",JSON.stringify(wishlist));
+    showToast(`${product.name} added to wishlist!`);
+  } else {
+    wishlist = wishlist.filter(item => item.id !== id);
+    localStorage.setItem("wishlist",JSON.stringify(wishlist));
+    showToast(`${product.name} removed from wishlist!`);
+  }
+  updateCounts();
+  renderProducts(getCurrentFilter());
+}
+
+function orderNow(name, price, image) {
+  const orderDetails = {
+    name: name,
+    price: price,
+    image: image,
+    quantity: 1,
+    timestamp: new Date().toISOString()
+  };
+  
+  localStorage.setItem('currentOrder', JSON.stringify(orderDetails));
+  showToast(`Processing order for ${name}...`);
+  
+  setTimeout(() => {
+    window.location.href = 'order.html';
+  }, 1000);
+}
+
+function getCurrentFilter() {
+  const activeBtn = document.querySelector('.filter-btn.active');
+  return activeBtn ? activeBtn.getAttribute('onclick').split("'")[1] : 'all';
+}
+
+function filterProducts(category){
+  document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));
+  event.target.classList.add("active");
+  renderProducts(category);
+}
+
+function showToast(message) {
+  const toastContainer = document.createElement('div');
+  toastContainer.className = 'toast-container';
+  
+  const toast = document.createElement('div');
+  toast.className = 'alert alert-success';
+  toast.textContent = message;
+  
+  toastContainer.appendChild(toast);
+  document.body.appendChild(toastContainer);
+  
+  setTimeout(() => {
+    toastContainer.remove();
+  }, 3000);
+}
+
+function updateCounts(){
+  document.getElementById("cartCount").innerText=cart.length;
+  document.getElementById("wishlistCount").innerText=wishlist.length;
+}
+
+function scrollToTop(){window.scrollTo({top:0,behavior:"smooth"});}
+function toggleDark(){document.body.classList.toggle("dark-mode");}
+function openCart(){window.location.href='cart.html';}
+function openWishlist(){window.location.href='Wishlist.html';}
+function openLoginModal(){window.location.href='login.html';}
+
+// Back to Top Button
+window.onscroll = function() {
+  const backToTopBtn = document.getElementById("backToTop");
+  if (window.scrollY > 200) {
+    backToTopBtn.style.display = "flex";
+  } else {
+    backToTopBtn.style.display = "none";
+  }
+};
+
+renderProducts('all');
+updateCounts();
+</script>
+</body>
+</html>
